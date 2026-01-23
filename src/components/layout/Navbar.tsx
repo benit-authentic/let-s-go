@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@/assets/logo-edou-services.jpeg";
+import logo from "@/assets/logo-edou-services.png";
 
 const navLinks = [
   { name: "Accueil", path: "/" },

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, Facebook, Instagram } from "lucide-react";
-import logo from "@/assets/logo-edou-services.jpeg";
+import logo from "@/assets/logo-edou-services.png";
 
 const Footer = () => {
   return (
