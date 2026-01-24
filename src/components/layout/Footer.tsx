@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Logo & Description */}
           <div className="lg:col-span-1">
-            <img src={logo} alt="EDOU SERVICES" className="h-24 w-auto mb-4" />
+            <img src={logo} alt="EDOU SERVICES" className="h-16 w-auto mb-4" />
             <p className="text-white/70 text-sm leading-relaxed mb-4">
               Votre partenaire de confiance pour la gestion immobilière à Lomé.
             </p>
