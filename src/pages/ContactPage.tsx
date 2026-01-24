@@ -20,6 +20,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import emailjs from "@emailjs/browser";
+import { EMAILJS_CONFIG, CONTACT_EMAIL, WHATSAPP_NUMBER, isEmailJSConfigured } from "@/lib/emailjs-config";
 
 const formSchema = z.object({
   nom: z.string().min(2, "Le nom est requis"),
@@ -33,22 +35,22 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Téléphone",
-    content: "+228 90 00 00 00",
-    href: "tel:+22890000000",
+    content: "+228 92 68 85 09",
+    href: "tel:+22892688509",
     description: "Appelez-nous directement",
   },
   {
     icon: MessageCircle,
     title: "WhatsApp",
-    content: "+228 90 00 00 00",
-    href: "https://wa.me/+22890000000",
+    content: "+228 92 68 85 09",
+    href: "https://wa.me/+22892688509",
     description: "Chattez avec nous",
   },
   {
     icon: Mail,
     title: "Email",
-    content: "contact@edouservice.com",
-    href: "mailto:contact@edouservice.com",
+    content: "benedouhsewa@gmail.com",
+    href: "mailto:benedouhsewa@gmail.com",
     description: "Envoyez-nous un email",
   },
   {
@@ -73,14 +75,46 @@ const ContactPage = () => {
   });
 
   const onSubmit = async (data: FormData) => {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    const whatsappMessage = `Nouveau message de contact:%0A%0ANom: ${data.nom}%0AEmail: ${data.email}%0AMessage: ${data.message}`;
-    window.open(`https://wa.me/+22890000000?text=${whatsappMessage}`, "_blank");
-    
-    setIsSubmitted(true);
-    toast.success("Votre message a été envoyé avec succès !");
-    reset();
+    try {
+      // 1. Envoi par Email via EmailJS (si configuré)
+      if (isEmailJSConfigured()) {
+        try {
+          await emailjs.send(
+            EMAILJS_CONFIG.serviceId,
+            EMAILJS_CONFIG.templates.contact,
+            {
+              nom: data.nom,
+              email: data.email,
+              message: data.message,
+              to_email: CONTACT_EMAIL,
+            },
+            EMAILJS_CONFIG.publicKey
+          );
+          console.log("Email de contact envoyé avec succès");
+        } catch (emailError) {
+          console.error("Erreur d'envoi email:", emailError);
+          toast.warning("Email non envoyé, mais la demande sera transmise par WhatsApp");
+        }
+      } else {
+        console.warn("EmailJS non configuré - voir EMAILJS_SETUP.md");
+      }
+
+      // 2. Redirection vers WhatsApp
+      const whatsappMessage = `Nouveau message de contact:%0A%0ANom: ${data.nom}%0AEmail: ${data.email}%0AMessage: ${data.message}`;
+      
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`, "_blank");
+      
+      setIsSubmitted(true);
+      const successMessage = isEmailJSConfigured()
+        ? "Message envoyé par email et WhatsApp !"
+        : "Message envoyé par WhatsApp !";
+      toast.success(successMessage);
+      reset();
+    } catch (error) {
+      console.error("Erreur lors de l'envoi:", error);
+      toast.error("Une erreur est survenue. Veuillez réessayer.");
+    }
   };
 
   return (

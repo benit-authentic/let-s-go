@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Logo & Description */}
           <div className="lg:col-span-1">
-            <img src={logo} alt="EDOU SERVICES" className="h-16 w-auto mb-4" />
+            <img src={logo} alt="EDOU SERVICES" className="h-24 w-auto mb-4" />
             <p className="text-white/70 text-sm leading-relaxed mb-4">
               Votre partenaire de confiance pour la gestion immobilière à Lomé.
             </p>
@@ -59,14 +59,14 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-primary" />
-                <a href="tel:+22890000000" className="text-white/70 hover:text-white text-sm">
-                  +228 90 00 00 00
+                <a href="tel:+22892688509" className="text-white/70 hover:text-white text-sm">
+                  +228 92 68 85 09
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-primary" />
-                <a href="mailto:contact@edouservice.com" className="text-white/70 hover:text-white text-sm">
-                  contact@edouservice.com
+                <a href="mailto:benedouhsewa@gmail.com" className="text-white/70 hover:text-white text-sm">
+                  benedouhsewa@gmail.com
                 </a>
               </li>
               <li className="flex items-start gap-3">

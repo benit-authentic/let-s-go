@@ -4,7 +4,7 @@ import Layout from "@/components/layout/Layout";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle, Send, MessageCircle, Shield, Clock } from "lucide-react";
+import { CheckCircle, Send, MessageCircle, Shield, Clock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,6 +17,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import emailjs from "@emailjs/browser";
+import { EMAILJS_CONFIG, CONTACT_EMAIL, WHATSAPP_NUMBER, isEmailJSConfigured } from "@/lib/emailjs-config";
 
 const formSchema = z.object({
   nom: z.string().min(2, "Le nom est requis"),
@@ -42,6 +44,7 @@ const benefits = [
   { icon: Shield, text: "Données sécurisées" },
   { icon: Clock, text: "Réponse sous 24h" },
   { icon: MessageCircle, text: "Support WhatsApp" },
+  { icon: Mail, text: "Confirmation par email" },
 ];
 
 const InscriptionPage = () => {
@@ -59,18 +62,54 @@ const InscriptionPage = () => {
   });
 
   const onSubmit = async (data: FormData) => {
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    // Create WhatsApp message
-    const whatsappMessage = `Nouvelle inscription EDOU SERVICE:%0A%0ANom: ${data.nom}%0APrénom: ${data.prenom}%0ATéléphone: ${data.telephone}%0AEmail: ${data.email}%0AService: ${data.service}%0AMessage: ${data.message || "Aucun message"}`;
-    
-    // Open WhatsApp with pre-filled message
-    window.open(`https://wa.me/+22890000000?text=${whatsappMessage}`, "_blank");
-    
-    setIsSubmitted(true);
-    toast.success("Votre inscription a été envoyée avec succès !");
-    reset();
+    try {
+      // 1. Envoi par Email via EmailJS (si configuré)
+      if (isEmailJSConfigured()) {
+        try {
+          await emailjs.send(
+            EMAILJS_CONFIG.serviceId,
+            EMAILJS_CONFIG.templates.inscription,
+            {
+              nom: data.nom,
+              prenom: data.prenom,
+              telephone: data.telephone,
+              email: data.email,
+              service: data.service,
+              message: data.message || "Aucun message",
+              to_email: CONTACT_EMAIL,
+            },
+            EMAILJS_CONFIG.publicKey
+          );
+          console.log("Email envoyé avec succès");
+        } catch (emailError) {
+          console.error("Erreur d'envoi email:", emailError);
+          toast.warning("Email non envoyé, mais la demande sera transmise par WhatsApp");
+        }
+      } else {
+        console.warn("EmailJS non configuré - voir EMAILJS_SETUP.md");
+      }
+
+      // 2. Redirection vers WhatsApp avec message pré-rempli
+      const whatsappMessage = `Nouvelle inscription EDOU SERVICE:%0A%0ANom: ${data.nom}%0APrénom: ${data.prenom}%0ATéléphone: ${data.telephone}%0AEmail: ${data.email}%0AService: ${data.service}%0AMessage: ${data.message || "Aucun message"}`;
+      
+      // Petit délai pour laisser l'email partir
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      
+      // Ouverture WhatsApp
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`, "_blank");
+      
+      // Affichage du succès
+      setIsSubmitted(true);
+      const successMessage = isEmailJSConfigured() 
+        ? "Inscription envoyée par email et WhatsApp !"
+        : "Inscription envoyée par WhatsApp !";
+      toast.success(successMessage);
+      reset();
+      setSelectedService("");
+    } catch (error) {
+      console.error("Erreur lors de l'inscription:", error);
+      toast.error("Une erreur est survenue. Veuillez réessayer.");
+    }
   };
 
   return (

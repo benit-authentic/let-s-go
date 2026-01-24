@@ -106,13 +106,31 @@
     @apply border-border;
   }
 
+  html {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
   }
 
   h1, h2, h3, h4 {
     font-family: 'Playfair Display', serif;
+  }
+
+  /* Empêche le débordement horizontal sur mobile */
+  img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .container {
+    max-width: 100%;
   }
 }
 
