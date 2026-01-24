@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
 import Layout from "@/components/layout/Layout";
 import { CheckCircle, Target, Eye, Heart, Award, Users, Clock } from "lucide-react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 const values = [
   { icon: Award, title: "Efficacité", description: "Des solutions rapides et adaptées à chaque situation" },
@@ -160,7 +166,8 @@ const AboutPage = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Values Grid - Desktop */}
+          <div className="hidden md:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value, index) => (
               <motion.div
                 key={index}
@@ -178,6 +185,43 @@ const AboutPage = () => {
                 <p className="text-muted-foreground text-sm">{value.description}</p>
               </motion.div>
             ))}
+          </div>
+
+          {/* Values Carousel - Mobile */}
+          <div className="md:hidden">
+            <Carousel
+              opts={{
+                align: "start",
+                loop: true,
+              }}
+              plugins={[
+                Autoplay({
+                  delay: 2000,
+                  stopOnInteraction: false,
+                }),
+              ]}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-4">
+                {values.map((value, index) => (
+                  <CarouselItem key={index} className="pl-4">
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4 }}
+                      className="bg-card p-8 rounded-2xl shadow-card text-center"
+                    >
+                      <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <value.icon className="w-8 h-8 text-primary" />
+                      </div>
+                      <h3 className="text-xl font-semibold text-foreground mb-3">{value.title}</h3>
+                      <p className="text-muted-foreground text-sm">{value.description}</p>
+                    </motion.div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
           </div>
         </div>
       </section>

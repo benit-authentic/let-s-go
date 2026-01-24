@@ -77,7 +77,7 @@ const HeroSection = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-12 flex flex-wrap gap-8"
+            className="mt-12 pb-8 md:pb-0 flex flex-wrap gap-8"
           >
             {[
               { value: "10+", label: "Années d'expérience" },
