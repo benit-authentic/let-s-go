@@ -22,20 +22,42 @@ const AboutPage = () => {
       <section className="pt-32 pb-20 bg-foreground text-white">
         <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, scale: 0.9, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <span className="inline-block px-4 py-2 bg-primary/20 text-primary rounded-full text-sm font-medium mb-6">
+            <motion.span 
+              className="inline-block px-4 py-2 bg-primary/20 text-primary rounded-full text-sm font-medium mb-6"
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 200 }}
+            >
               À Propos de Nous
-            </span>
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6">
-              Découvrez <span className="text-primary">EDOU SERVICE</span>
-            </h1>
-            <p className="text-xl text-white/80">
+            </motion.span>
+            <motion.h1 
+              className="text-4xl md:text-5xl font-display font-bold mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+            >
+              Découvrez <motion.span 
+                className="text-primary"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.5, type: "spring" }}
+              >
+                EDOU SERVICE
+              </motion.span>
+            </motion.h1>
+            <motion.p 
+              className="text-xl text-white/80"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
               Plus de 10 ans d'expertise immobilière au service de nos clients à Lomé
-            </p>
+            </motion.p>
           </motion.div>
         </div>
       </section>
@@ -45,10 +67,10 @@ const AboutPage = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, x: -60, scale: 0.9 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
             >
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
                 Notre <span className="text-primary">Histoire</span>
@@ -63,20 +85,35 @@ const AboutPage = () => {
                 Face à cette réalité, EDOU SERVICE a été créée en <strong className="text-primary">2013</strong> pour 
                 proposer une solution fiable, moderne et accessible, mettant le client au centre de chaque action.
               </p>
-              <div className="flex items-center gap-4 p-4 bg-primary/10 rounded-xl">
-                <Clock className="w-12 h-12 text-primary" />
+              <motion.div 
+                className="flex items-center gap-4 p-4 bg-primary/10 rounded-xl"
+                initial={{ opacity: 0, scale: 0.8 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                whileHover={{ scale: 1.05 }}
+              >
+                <motion.div
+                  initial={{ rotate: -180, scale: 0 }}
+                  whileInView={{ rotate: 0, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.5, type: "spring" }}
+                >
+                  <Clock className="w-12 h-12 text-primary" />
+                </motion.div>
                 <div>
                   <div className="text-2xl font-bold text-foreground">Depuis 2013</div>
                   <div className="text-muted-foreground">Au service de l'immobilier à Lomé</div>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0, x: 60, scale: 0.9, rotateY: -15 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1, rotateY: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, delay: 0.2, type: "spring", stiffness: 80 }}
+              whileHover={{ scale: 1.02, y: -5 }}
               className="bg-secondary p-10 rounded-3xl"
             >
               <h3 className="text-2xl font-display font-bold text-foreground mb-6">Qui Sommes-Nous ?</h3>

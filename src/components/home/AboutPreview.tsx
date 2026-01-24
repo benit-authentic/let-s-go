@@ -16,10 +16,10 @@ const AboutPreview = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left Content */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, x: -60, scale: 0.95 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, type: "spring", stiffness: 80 }}
           >
             <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
               Qui Sommes-Nous
@@ -39,13 +39,26 @@ const AboutPreview = () => {
               {values.map((value, index) => (
                 <motion.li
                   key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, x: -40, scale: 0.8 }}
+                  whileInView={{ opacity: 1, x: 0, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  transition={{ 
+                    duration: 0.5, 
+                    delay: index * 0.1,
+                    type: "spring",
+                    stiffness: 120
+                  }}
+                  whileHover={{ x: 10, scale: 1.05 }}
                   className="flex items-center gap-3"
                 >
-                  <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
+                  <motion.div
+                    initial={{ scale: 0, rotate: -180 }}
+                    whileInView={{ scale: 1, rotate: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 + 0.1, type: "spring" }}
+                  >
+                    <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
+                  </motion.div>
                   <span className="text-foreground">{value}</span>
                 </motion.li>
               ))}
@@ -62,10 +75,10 @@ const AboutPreview = () => {
 
           {/* Right Content - Stats Cards */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            initial={{ opacity: 0, x: 60, scale: 0.9 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, delay: 0.2, type: "spring", stiffness: 80 }}
             className="grid grid-cols-2 gap-6"
           >
             {[
@@ -76,11 +89,16 @@ const AboutPreview = () => {
             ].map((stat, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.6, rotateY: -30 }}
+                whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: stat.delay }}
-                whileHover={{ scale: 1.05 }}
+                transition={{ 
+                  duration: 0.6, 
+                  delay: 0.3 + stat.delay,
+                  type: "spring",
+                  stiffness: 150
+                }}
+                whileHover={{ scale: 1.1, rotate: 2, y: -8 }}
                 className={`p-8 rounded-2xl text-center ${
                   index % 2 === 0 ? "bg-primary text-primary-foreground" : "bg-secondary"
                 }`}

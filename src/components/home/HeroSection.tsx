@@ -20,9 +20,9 @@ const HeroSection = () => {
       <div className="relative z-10 container mx-auto px-4 pt-20">
         <div className="max-w-3xl">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, scale: 0.8, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.8, type: "spring", stiffness: 100 }}
           >
             <span className="inline-block px-4 py-2 bg-primary/20 border border-primary/30 rounded-full text-primary text-sm font-medium mb-6">
               Votre partenaire immobilier de confiance
@@ -30,20 +30,36 @@ const HeroSection = () => {
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            initial={{ opacity: 0, y: 50, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ 
+              duration: 1, 
+              delay: 0.2,
+              type: "spring",
+              stiffness: 80
+            }}
             className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white leading-tight mb-6"
           >
             Gestion Immobilière
             <br />
-            <span className="text-primary">Professionnelle</span> à Lomé
+            <motion.span 
+              className="text-primary"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            >
+              Professionnelle
+            </motion.span> à Lomé
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ 
+              duration: 0.8, 
+              delay: 0.4,
+              type: "spring"
+            }}
             className="text-lg md:text-xl text-white/80 mb-8 max-w-xl"
           >
             EDOU SERVICE vous accompagne dans tous vos projets immobiliers avec
@@ -53,30 +69,39 @@ const HeroSection = () => {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-4"
           >
-            <Link
-              to="/inscription"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold text-lg hover:bg-primary/90 transition-all duration-300 hover:shadow-glow"
-            >
-              S'inscrire
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-lg font-semibold text-lg hover:bg-white/20 transition-all duration-300"
-            >
-              <Phone className="w-5 h-5" />
-              Nous Contacter
-            </Link>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Link
+                to="/inscription"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-lg font-semibold text-lg hover:bg-primary/90 transition-all duration-300 hover:shadow-glow"
+              >
+                S'inscrire
+                <motion.div
+                  animate={{ x: [0, 5, 0] }}
+                  transition={{ repeat: Infinity, duration: 1.5 }}
+                >
+                  <ArrowRight className="w-5 h-5" />
+                </motion.div>
+              </Link>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/20 text-white rounded-lg font-semibold text-lg hover:bg-white/20 transition-all duration-300"
+              >
+                <Phone className="w-5 h-5" />
+                Nous Contacter
+              </Link>
+            </motion.div>
           </motion.div>
 
           {/* Trust Indicators */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
             className="mt-12 pb-8 md:pb-0 flex flex-wrap gap-8"
           >
             {[
@@ -84,10 +109,34 @@ const HeroSection = () => {
               { value: "500+", label: "Clients satisfaits" },
               { value: "100%", label: "Transparence" },
             ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl font-bold text-primary">{stat.value}</div>
+              <motion.div 
+                key={index} 
+                className="text-center"
+                initial={{ opacity: 0, y: 20, scale: 0.8 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ 
+                  duration: 0.6, 
+                  delay: 0.9 + index * 0.15,
+                  type: "spring",
+                  stiffness: 100
+                }}
+                whileHover={{ scale: 1.1, y: -5 }}
+              >
+                <motion.div 
+                  className="text-3xl font-bold text-primary"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ 
+                    duration: 0.5, 
+                    delay: 1 + index * 0.15,
+                    type: "spring",
+                    stiffness: 200
+                  }}
+                >
+                  {stat.value}
+                </motion.div>
                 <div className="text-sm text-white/60">{stat.label}</div>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>

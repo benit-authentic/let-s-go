@@ -111,18 +111,35 @@ const ServicesPage = () => {
             {services.map((service, index) => (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                initial={{ opacity: 0, y: 80, rotateX: -15 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ 
+                  duration: 0.8,
+                  type: "spring",
+                  stiffness: 80,
+                  delay: index * 0.1
+                }}
                 className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
                   index % 2 === 1 ? "lg:flex-row-reverse" : ""
                 }`}
               >
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                  <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+                  <motion.div 
+                    className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-6"
+                    initial={{ rotate: -180, scale: 0 }}
+                    whileInView={{ rotate: 0, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ 
+                      duration: 0.6, 
+                      delay: index * 0.1 + 0.2,
+                      type: "spring",
+                      stiffness: 200
+                    }}
+                    whileHover={{ rotate: 360, scale: 1.1 }}
+                  >
                     <service.icon className="w-10 h-10 text-primary" />
-                  </div>
+                  </motion.div>
                   <h2 className="text-3xl font-display font-bold text-foreground mb-4">
                     {service.title}
                   </h2>
@@ -133,13 +150,26 @@ const ServicesPage = () => {
                     {service.features.map((feature, fIndex) => (
                       <motion.li
                         key={fIndex}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, x: -40, scale: 0.8 }}
+                        whileInView={{ opacity: 1, x: 0, scale: 1 }}
                         viewport={{ once: true }}
-                        transition={{ delay: fIndex * 0.1 }}
+                        transition={{ 
+                          delay: index * 0.1 + fIndex * 0.08,
+                          duration: 0.5,
+                          type: "spring",
+                          stiffness: 100
+                        }}
+                        whileHover={{ x: 10, scale: 1.02 }}
                         className="flex items-center gap-3"
                       >
-                        <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
+                        <motion.div
+                          initial={{ scale: 0, rotate: -180 }}
+                          whileInView={{ scale: 1, rotate: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: index * 0.1 + fIndex * 0.08 + 0.1 }}
+                        >
+                          <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />
+                        </motion.div>
                         <span className="text-foreground">{feature}</span>
                       </motion.li>
                     ))}
