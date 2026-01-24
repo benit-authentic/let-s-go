@@ -9,18 +9,23 @@ import {
   Lightbulb, 
   ArrowRight,
   CheckCircle,
-  Home,
-  Key,
-  BarChart3,
-  Shield,
   Handshake
 } from "lucide-react";
+
+import gestionLocativeImage from "@/assets/gestionlocative.jpg";
+import rechercheLogementImage from "@/assets/recherchelogement.jpg";
+import accompagnementImmoImage from "@/assets/accomp_immob.jpg";
+import suiviLoyerImage from "@/assets/suiviloyer.jpg";
+import conseilImmoImage from "@/assets/conseil_immob.jpg";
 
 const services = [
   {
     icon: Building,
     title: "Gestion Locative",
     description: "Gestion complète de votre bien immobilier pour maximiser vos revenus en toute sérénité.",
+    image: gestionLocativeImage,
+    imageAlt: "Gestion locative professionnelle à Lomé",
+    highlights: ["Reporting mensuel", "Encaissement sécurisé", "Suivi locataires"],
     features: [
       "Gestion complète de votre bien immobilier",
       "Encaissement et suivi des loyers",
@@ -33,6 +38,9 @@ const services = [
     icon: Search,
     title: "Recherche de Logement",
     description: "Accompagnement personnalisé pour trouver le logement idéal correspondant à vos critères.",
+    image: rechercheLogementImage,
+    imageAlt: "Visite d'un logement avec un agent immobilier à Lomé",
+    highlights: ["Visites rapides", "Sélection ciblée", "Négociation"],
     features: [
       "Accompagnement personnalisé dans votre recherche",
       "Sélection de biens adaptés à vos besoins",
@@ -45,6 +53,9 @@ const services = [
     icon: Users,
     title: "Accompagnement Immobilier",
     description: "Conseil et expertise immobilière pour vous guider dans toutes vos décisions.",
+    image: accompagnementImmoImage,
+    imageAlt: "Accompagnement immobilier et conseil professionnel",
+    highlights: ["Conseil expert", "Assistance admin", "Suivi complet"],
     features: [
       "Conseil et expertise immobilière",
       "Négociation et médiation",
@@ -57,6 +68,9 @@ const services = [
     icon: FileText,
     title: "Suivi des Loyers",
     description: "Gestion professionnelle du recouvrement des loyers et des impayés.",
+    image: suiviLoyerImage,
+    imageAlt: "Suivi des loyers et reporting",
+    highlights: ["Relances pro", "Gestion impayés", "Suivi comptable"],
     features: [
       "Relances professionnelles",
       "Gestion des impayés",
@@ -69,6 +83,9 @@ const services = [
     icon: Lightbulb,
     title: "Conseil Immobilier",
     description: "Stratégie et analyse pour optimiser vos investissements immobiliers.",
+    image: conseilImmoImage,
+    imageAlt: "Conseil en investissement immobilier à Lomé",
+    highlights: ["Analyse marché", "Stratégie", "Optimisation"],
     features: [
       "Évaluation de biens",
       "Stratégie d'investissement",
@@ -184,22 +201,52 @@ const ServicesPage = () => {
                 </div>
 
                 <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
-                  <div className="bg-secondary p-12 rounded-3xl">
-                    <div className="grid grid-cols-2 gap-6">
-                      {[Home, Key, BarChart3, Shield].map((Icon, iconIndex) => (
-                        <motion.div
-                          key={iconIndex}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: iconIndex * 0.1 }}
-                          className="bg-card p-6 rounded-2xl shadow-card flex items-center justify-center"
-                        >
-                          <Icon className="w-12 h-12 text-primary" />
-                        </motion.div>
-                      ))}
+                  <motion.div
+                    initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{
+                      duration: 0.8,
+                      type: "spring",
+                      stiffness: 80,
+                      delay: index * 0.1 + 0.15,
+                    }}
+                    whileHover={{ scale: 1.02 }}
+                    className="relative overflow-hidden rounded-3xl shadow-card"
+                  >
+                    <motion.img
+                      src={service.image}
+                      alt={service.imageAlt}
+                      className="w-full h-[340px] md:h-[420px] object-cover"
+                      initial={{ scale: 1.05 }}
+                      whileHover={{ scale: 1.12 }}
+                      transition={{ duration: 0.8, ease: "easeOut" }}
+                      loading="lazy"
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
+
+                    <div className="absolute top-6 left-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white text-sm">
+                      <service.icon className="w-4 h-4 text-primary" />
+                      <span>Service premium</span>
                     </div>
-                  </div>
+
+                    <div className="absolute bottom-6 left-6 right-6">
+                      <div className="text-white text-2xl md:text-3xl font-display font-bold mb-3">
+                        {service.title}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        {service.highlights.map((highlight) => (
+                          <span
+                            key={highlight}
+                            className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90 text-xs backdrop-blur-md"
+                          >
+                            {highlight}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
                 </div>
               </motion.div>
             ))}
