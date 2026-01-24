@@ -88,10 +88,35 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-white/10 mt-12 pt-8 text-center">
-          <p className="text-white/50 text-sm">
-            © {new Date().getFullYear()} EDOU SERVICES IMMO. Tous droits réservés.
-          </p>
+        <div className="border-t border-white/10 mt-12 pt-8">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-white/50 text-sm text-center md:text-left">
+              © {new Date().getFullYear()} EDOU SERVICE. Tous droits réservés.
+            </p>
+            <div className="text-white/50 text-sm text-center md:text-right">
+              <p>
+                Développé par{" "}
+                <a 
+                  href="https://linkedin.com/in/bénit-edouh-sewa-797b14268" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-primary hover:text-primary/80 transition-colors font-medium"
+                >
+                  Bénit EDOUH-SEWA
+                </a>
+              </p>
+              <p className="text-white/40 text-xs mt-1">
+                <a 
+                  href="https://kbs-digital.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-white/60 transition-colors"
+                >
+                  KBS-DIGITAL SARL
+                </a>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
