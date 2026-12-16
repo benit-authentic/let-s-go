@@ -4,7 +4,7 @@
  * Les clés sont stockées dans le fichier .env à la racine du projet
  * Voir .env.example pour la structure
  * 
- * Documentation complète : voir EMAILJS_SETUP.md
+ * Consultez .env.example pour connaître les variables attendues.
  */
 
 // Lecture des variables d'environnement Vite

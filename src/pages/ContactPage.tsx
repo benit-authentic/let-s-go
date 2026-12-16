@@ -96,7 +96,7 @@ const ContactPage = () => {
           toast.warning("Email non envoyé, mais la demande sera transmise par WhatsApp");
         }
       } else {
-        console.warn("EmailJS non configuré - voir EMAILJS_SETUP.md");
+        console.warn("EmailJS non configuré - consultez .env.example");
       }
 
       // 2. Redirection vers WhatsApp
